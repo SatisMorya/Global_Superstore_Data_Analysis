@@ -1,0 +1,158 @@
+{
+  "total_sales": 12642905.0,
+  "total_profit": 1467457.2912800002,
+  "total_orders": 25035,
+  "total_customers": 4873,
+  "total_quantity": 178312,
+  "profit_margin_pct": 11.606962887722403,
+  "avg_order_value": 505.0091871380068,
+  "yearly": {
+    "Sales": {
+      "2011": 2259511,
+      "2012": 2677493,
+      "2013": 3405860,
+      "2014": 4300041
+    },
+    "Profit": {
+      "2011": 248940.81154,
+      "2012": 307415.2791,
+      "2013": 406935.23018,
+      "2014": 504165.97046
+    }
+  },
+  "sales_growth_2011_2014": 90.30847825038249,
+  "top_region_sales": "Central",
+  "top_region_sales_val": 2822399.0,
+  "top_region_profit": "Central",
+  "loss_regions": {},
+  "category_perf": {
+    "Sales": {
+      "Technology": 4744691,
+      "Furniture": 4110884,
+      "Office Supplies": 3787330
+    },
+    "Profit": {
+      "Technology": 663778.73318,
+      "Furniture": 285204.7238,
+      "Office Supplies": 518473.8343
+    }
+  },
+  "worst_subcategory": "Tables",
+  "worst_subcategory_loss": -64083.3887,
+  "loss_subcategories": {
+    "Tables": -64083.3887
+  },
+  "best_subcategory": "Copiers",
+  "top5_products": {
+    "Canon imageCLASS 2200 Advanced Copier": 25199.928,
+    "Cisco Smart Phone, Full Size": 17238.5206,
+    "Motorola Smart Phone, Full Size": 17027.113,
+    "Hoover Stove, Red": 11651.681,
+    "Sauder Classic Bookcase, Traditional": 10672.073
+  },
+  "bottom5_products": {
+    "Bevis Computer Table, Fully Assembled": -3509.5638,
+    "Cubify CubeX 3D Printer Triple Head Print": -3839.9904,
+    "Motorola Smart Phone, Cordless": -4447.0380000000005,
+    "Lexmark MX611dhe Monochrome Laser Printer": -4589.973,
+    "Cubify CubeX 3D Printer Double Head Print": -8879.9704
+  },
+  "top5_customers": {
+    "Tom Ashbrook": 40489,
+    "Tamara Chand": 37453,
+    "Greg Tran": 35552,
+    "Christopher Conant": 35187,
+    "Sean Miller": 35170
+  },
+  "segment_perf": {
+    "Sales": {
+      "Consumer": 6508141,
+      "Corporate": 3824808,
+      "Home Office": 2309956
+    },
+    "Profit": {
+      "Consumer": 749239.78206,
+      "Corporate": 441208.32866,
+      "Home Office": 277009.18056
+    }
+  },
+  "top_segment": "Consumer",
+  "top5_countries": {
+    "United States": 2297354,
+    "Australia": 925257,
+    "France": 858930,
+    "China": 700591,
+    "Germany": 628857
+  },
+  "ship_mode": {
+    "Orders": {
+      "First Class": 7505,
+      "Same Day": 2701,
+      "Second Class": 10309,
+      "Standard Class": 30775
+    },
+    "Sales": {
+      "First Class": 1831067,
+      "Same Day": 667202,
+      "Second Class": 2565747,
+      "Standard Class": 7578889
+    },
+    "Profit": {
+      "First Class": 208104.6752,
+      "Same Day": 76173.0678,
+      "Second Class": 292583.52708,
+      "Standard Class": 890596.0212
+    }
+  },
+  "most_used_ship_mode": "Standard Class",
+  "most_profitable_ship_mode": "Standard Class",
+  "least_profitable_ship_mode": "Same Day",
+  "discount_band": {
+    "Avg_Margin": {
+      "0%": 26.482670772266545,
+      "1-10%": 17.13299495163804,
+      "11-20%": 13.762129745192167,
+      "21-30%": -3.853251581438167,
+      "31-50%": -33.78877510623845,
+      "51%+": -115.03653544027681
+    },
+    "Total_Profit": {
+      "0%": 1770695.2732,
+      "1-10%": 338189.26138,
+      "11-20%": 173254.8434,
+      "21-30%": -21155.613119999998,
+      "31-50%": -380944.81582,
+      "51%+": -412581.65776
+    }
+  },
+  "discount_profit_correlation": -0.31649017182727013,
+  "high_sales_low_profit_count": 184,
+  "high_sales_low_profit_top5": [
+    {
+      "Product_Name": "Samsung Smart Phone, Cordless",
+      "Total_Sales": 48654,
+      "Total_Profit": -198.09000000000003
+    },
+    {
+      "Product_Name": "Motorola Smart Phone, Cordless",
+      "Total_Sales": 38935,
+      "Total_Profit": -4447.0380000000005
+    },
+    {
+      "Product_Name": "Hoover Stove, White",
+      "Total_Sales": 32845,
+      "Total_Profit": -2180.6257
+    },
+    {
+      "Product_Name": "Rogers Lockers, Blue",
+      "Total_Sales": 28215,
+      "Total_Profit": -2893.4908
+    },
+    {
+      "Product_Name": "SAFCO Executive Leather Armchair, Adjustable",
+      "Total_Sales": 26721,
+      "Total_Profit": -1072.3016
+    }
+  ],
+  "loss_making_line_items_pct": 24.457009163579645
+}

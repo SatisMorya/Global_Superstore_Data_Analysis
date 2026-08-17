@@ -1,0 +1,117 @@
+// ============================================================
+// Global Superstore - DAX Measures
+// Create a dedicated "_Measures" table (blank table) to hold these
+// for clean organization, instead of scattering them across dims.
+// ============================================================
+
+// ---------- CORE MEASURES ----------
+
+Total Sales =
+SUM ( Fact_Sales[Sales] )
+
+Total Profit =
+SUM ( Fact_Sales[Profit] )
+
+Total Orders =
+DISTINCTCOUNT ( Fact_Sales[Order_ID] )
+
+Total Customers =
+DISTINCTCOUNT ( Fact_Sales[Customer_ID] )
+
+Total Quantity =
+SUM ( Fact_Sales[Quantity] )
+
+Average Order Value =
+DIVIDE ( [Total Sales], [Total Orders], 0 )
+
+Profit Margin % =
+DIVIDE ( [Total Profit], [Total Sales], 0 )
+
+
+// ---------- TIME INTELLIGENCE ----------
+// Requires Dim_Date marked as a proper Date Table, related to Fact_Sales[Order_Date]
+
+Previous Year Sales =
+CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
+
+Previous Year Profit =
+CALCULATE ( [Total Profit], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
+
+Sales Growth % =
+DIVIDE ( [Total Sales] - [Previous Year Sales], [Previous Year Sales], 0 )
+
+Profit Growth % =
+DIVIDE ( [Total Profit] - [Previous Year Profit], [Previous Year Profit], 0 )
+
+YTD Sales =
+TOTALYTD ( [Total Sales], Dim_Date[Date] )
+
+MTD Sales =
+TOTALMTD ( [Total Sales], Dim_Date[Date] )
+
+
+// ---------- TOP PERFORMERS ----------
+// Use these as dynamic "Top Product" / "Top Customer" cards/tooltips
+
+Top Product =
+CALCULATE (
+    SELECTEDVALUE ( Dim_Product[Product_Name] ),
+    TOPN ( 1, ALL ( Dim_Product[Product_Name] ), [Total Sales], DESC )
+)
+
+Top Customer =
+CALCULATE (
+    SELECTEDVALUE ( Dim_Customer[Customer_Name] ),
+    TOPN ( 1, ALL ( Dim_Customer[Customer_Name] ), [Total Sales], DESC )
+)
+
+Top Product Sales Value =
+CALCULATE (
+    [Total Sales],
+    TOPN ( 1, ALL ( Dim_Product[Product_Name] ), [Total Sales], DESC )
+)
+
+
+// ---------- REGIONAL PERFORMANCE ----------
+
+Regional Sales % =
+DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( Dim_Location[Region] ) ), 0 )
+
+Regional Profit % =
+DIVIDE ( [Total Profit], CALCULATE ( [Total Profit], ALL ( Dim_Location[Region] ) ), 0 )
+
+
+// ---------- DISCOUNT & LOSS ANALYSIS ----------
+
+Loss Making Orders Count =
+CALCULATE ( DISTINCTCOUNT ( Fact_Sales[Order_ID] ), Fact_Sales[Profit] < 0 )
+
+% Loss Making Line Items =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( Fact_Sales ), Fact_Sales[Profit] < 0 ),
+    COUNTROWS ( Fact_Sales ),
+    0
+)
+
+Average Discount =
+AVERAGE ( Fact_Sales[Discount] )
+
+
+// ---------- KPI STATUS (for conditional formatting) ----------
+
+Profit Margin Status =
+VAR Margin = [Profit Margin %]
+RETURN
+    SWITCH (
+        TRUE (),
+        Margin >= 0.15, "Good",
+        Margin >= 0.05, "Average",
+        "At Risk"
+    )
+
+// ============================================================
+// NOTE: Prefer measures over calculated columns wherever possible.
+// Calculated columns (e.g. Order_Year, Order_Month) were only added
+// in Power Query / dim tables where a physical column was genuinely
+// needed for relationships or slicers - not for aggregation logic.
+// ============================================================
