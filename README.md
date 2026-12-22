@@ -1,6 +1,8 @@
 # Global Superstore Sales & Profitability Analysis
 
-End-to-end data analytics portfolio project — cleaning, SQL modeling, EDA, Power BI dashboarding, and business insight generation on a 51,290-row global retail transaction dataset (2011–2014).
+From 2011 to 2014, sales grew **90.3%** and profit grew **102.5%**. Yet nearly one in four sales lines lost money. This analysis uses 51,290 line items to examine where discounts and product mix affected margins.
+
+[Key findings](#key-insights) · [Power BI dashboard design](#power-bi-dashboard) · [Run the analysis](#how-to-run)
 
 ![Python](https://img.shields.io/badge/Python-Pandas-blue) ![SQL](https://img.shields.io/badge/SQL-MySQL-orange) ![Power BI](https://img.shields.io/badge/Power%20BI-DAX-yellow) ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
@@ -108,7 +110,7 @@ Full spec: [`04_PowerBI/03_Dashboard_Design.md`](04_PowerBI/03_Dashboard_Design.
 ## Key Insights
 
 - Profit grew faster than sales (102.5% vs 90.3%) — but **24.5% of all line items are still loss-making**
-- **Discounts above ~20-30% reliably turn transactions unprofitable** (correlation: -0.32)
+- Higher discounts were associated with lower profit (correlation of −0.32). Check margins by product before setting a discount cap.
 - **Tables** is the only sub-category with net negative profit (-$64,083)
 - **184 products** have high sales but negative profit — a hidden margin risk
 - Top 20% of customers drive **50.5%** of total revenue (Pareto analysis)
@@ -166,4 +168,4 @@ Charts generated during EDA are available in `05_Python/charts/` (15 PNG files) 
 
 ## Author
 
-Data Analytics portfolio project — built end-to-end for demonstration in resume, GitHub, and interview contexts.
+[Satish Morya](https://github.com/SatisMorya) · [LinkedIn](https://linkedin.com/in/satish-m-8ba531293)
